@@ -28,7 +28,6 @@ const SOCKET_SERVER_URL = "http://localhost:5000";
 function KanbanBoard() {
   const [socket, setSocket] = useState(null);
   const [tasks, setTasks] = useState([]);
-  const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(true);
 
   // Drag and Drop state
@@ -67,12 +66,10 @@ function KanbanBoard() {
     });
 
     newSocket.on("connect", () => {
-      setConnected(true);
       setLoading(false);
     });
 
     newSocket.on("disconnect", () => {
-      setConnected(false);
     });
 
     newSocket.on("sync:tasks", (syncedTasks) => {
@@ -449,7 +446,7 @@ function KanbanBoard() {
         <div className="kanban-board">
           {/* TO DO COLUMN */}
           <div
-            className="kanban-column todo-column"
+            className={`kanban-column todo-column ${dragOverColumn === "To Do" ? "drag-over" : ""}`}
             onDragOver={handleDragOver}
             onDragEnter={(e) => handleDragEnter(e, "To Do")}
             onDragLeave={handleDragLeave}
@@ -493,7 +490,7 @@ function KanbanBoard() {
 
           {/* IN PROGRESS COLUMN */}
           <div
-            className="kanban-column inprogress-column"
+            className={`kanban-column inprogress-column ${dragOverColumn === "In Progress" ? "drag-over" : ""}`}
             onDragOver={handleDragOver}
             onDragEnter={(e) => handleDragEnter(e, "In Progress")}
             onDragLeave={handleDragLeave}
@@ -537,7 +534,7 @@ function KanbanBoard() {
 
           {/* DONE COLUMN */}
           <div
-            className="kanban-column done-column"
+            className={`kanban-column done-column ${dragOverColumn === "Done" ? "drag-over" : ""}`}
             onDragOver={handleDragOver}
             onDragEnter={(e) => handleDragEnter(e, "Done")}
             onDragLeave={handleDragLeave}
