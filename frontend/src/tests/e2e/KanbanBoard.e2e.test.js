@@ -54,7 +54,8 @@ async function html5DragAndDrop(page, cardSelector, columnSelector) {
 test.describe("Kanban Board E2E Tests", () => {
   test.beforeEach(async ({ request }) => {
     // Reset backend server task list before each test case
-    await request.get("http://localhost:5000/reset");
+    const serverUrl = process.env.VITE_SOCKET_SERVER_URL || "https://websocket-kanban-vitest-playwright-2026-main-production.up.railway.app";
+    await request.get(`${serverUrl}/reset`);
   });
 
   test("User can perform full task lifecycle, verify dropdowns and file uploads", async ({ page }) => {

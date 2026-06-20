@@ -23,7 +23,7 @@ ChartJS.register(
   Legend
 );
 
-const SOCKET_SERVER_URL = "http://localhost:5000";
+const SOCKET_SERVER_URL = import.meta.env.VITE_SOCKET_SERVER_URL || "https://websocket-kanban-vitest-playwright-2026-main-production.up.railway.app";
 
 function KanbanBoard() {
   const [socket, setSocket] = useState(null);
